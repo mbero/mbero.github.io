@@ -5,6 +5,12 @@
   var NOTES = DATA.NOTES;
   var STORAGE_KEY = 'mbs.tree.expanded';
 
+  /* A cached page of an earlier publication has no diagram script; its diagrams then stay as text. */
+  var DIAGRAMS = window.MbsDiagrams || {
+    render: function () { /* nothing draws them */ },
+    withoutSource: function (html) { return html; }
+  };
+
   var els = {
     tree: document.getElementById('tree'),
     category: document.getElementById('note-category'),
@@ -198,7 +204,7 @@
   function countWords(note) {
     var words = 0;
     note.blocks.forEach(function (b) {
-      var html = b.html ? b.html.replace(/<[^>]*>/g, ' ') : '';
+      var html = b.html ? DIAGRAMS.withoutSource(b.html).replace(/<[^>]*>/g, ' ') : '';
       var text = (b.text || '') + ' ' + (b.items || []).join(' ') + ' ' + html;
       words += text.split(/\s+/).filter(Boolean).length;
     });
@@ -282,6 +288,7 @@
       .map(renderBlock)
       .filter(Boolean);
     els.body.replaceChildren.apply(els.body, blocks);
+    DIAGRAMS.render(els.body);
 
     renderPager(id);
     document.title = note.title + ' — MBS. Knowledge Hub Blog';

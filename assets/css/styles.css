@@ -575,6 +575,19 @@ a:hover { color: var(--color-fg); }
   color: inherit;
 }
 
+/* ---------- Diagram ---------- */
+
+.prose .diagram {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+/* A wide diagram shrinks to 70 % at most, so its 16px labels stay above 11px; then it scrolls in its own box. */
+.prose .diagram svg {
+  display: block;
+  min-width: calc(var(--diagram-width) * 0.7);
+  height: auto;
+}
+
 /* ---------- Quote ---------- */
 
 .prose blockquote {
