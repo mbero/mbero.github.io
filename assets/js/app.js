@@ -5,11 +5,12 @@
   var NOTES = DATA.NOTES;
   var STORAGE_KEY = 'mbs.tree.expanded';
 
-  /* A cached page of an earlier publication has no diagram script; its diagrams then stay as text. */
+  /* A cached page of an earlier publication has no script for diagrams or code; both then stay plain text. */
   var DIAGRAMS = window.MbsDiagrams || {
     render: function () { /* nothing draws them */ },
     withoutSource: function (html) { return html; }
   };
+  var CODE = window.MbsCode || { render: function () { /* nothing colours it */ } };
 
   var els = {
     tree: document.getElementById('tree'),
@@ -288,6 +289,7 @@
       .map(renderBlock)
       .filter(Boolean);
     els.body.replaceChildren.apply(els.body, blocks);
+    CODE.render(els.body);
     DIAGRAMS.render(els.body);
 
     renderPager(id);

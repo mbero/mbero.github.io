@@ -22,8 +22,20 @@
   --color-hover: #ebebeb;
   --color-active: #e2e2e2;
   --color-pager-border: #d6d6d6;
-  --color-code-bg: #111111;
-  --color-code-fg: #f2f2f2;
+
+  /* Code: IntelliJ IDEA "Islands Dark"; both comment colours are lighter than there, for a contrast of 4.5:1 */
+  --color-code-bg: #191a1c;
+  --color-code-fg: #bcbec4;
+  --color-code-label: #8c8f94;
+  --color-code-keyword: #cf8e6d;
+  --color-code-string: #6aab73;
+  --color-code-number: #2aacb8;
+  --color-code-comment: #82868d;
+  --color-code-doc: #688f75;
+  --color-code-function: #56a8f5;
+  --color-code-constant: #c77dbb;
+  --color-code-annotation: #b3ae60;
+  --color-code-tag: #d5b778;
 
   /* Fonts (MBS. specification) */
   --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
@@ -297,6 +309,8 @@ a:hover { color: var(--color-fg); }
   background: var(--color-code-bg);
   border-radius: 4px;
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.65;
@@ -565,6 +579,7 @@ a:hover { color: var(--color-fg); }
   background: var(--color-panel);
   font-family: var(--font-mono);
   font-size: 0.86em;
+  font-variant-ligatures: none;
   color: var(--color-text);
 }
 .prose pre code {
@@ -574,6 +589,55 @@ a:hover { color: var(--color-fg); }
   font-size: inherit;
   color: inherit;
 }
+
+/* ---------- Code colours ---------- */
+
+.prose pre.is-drawing { white-space: pre; }
+
+/* A line can wrap beside an operator such as ->, never inside it. */
+.prose .token.operator { white-space: nowrap; }
+
+/* Floated, so a long first line flows around the name of the language. */
+.prose pre[data-language]::before {
+  content: attr(data-language);
+  float: right;
+  margin: -10px -8px 0 16px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-code-label);
+}
+
+.prose .token.keyword,
+.prose .token.boolean,
+.prose .token.null,
+.prose .token.atrule,
+.language-properties .token.key { color: var(--color-code-keyword); }
+
+.prose .token.string,
+.prose .token.char,
+.prose .token.triple-quoted-string,
+.prose .token.attr-value,
+.language-properties .token.value { color: var(--color-code-string); }
+
+.prose .token.number { color: var(--color-code-number); }
+
+.prose .token.comment,
+.prose .token.prolog,
+.prose .token.doctype,
+.prose .token.cdata { color: var(--color-code-comment); }
+.prose .token.doc-comment { color: var(--color-code-doc); font-style: italic; }
+
+.prose .token.function-declaration { color: var(--color-code-function); }
+
+.prose .token.constant { color: var(--color-code-constant); font-style: italic; }
+.prose .token.property { color: var(--color-code-constant); }
+
+.prose .token.annotation,
+.prose .token.annotation .token { color: var(--color-code-annotation); }
+
+.prose .token.tag { color: var(--color-code-tag); }
+.prose .token.tag .token.attr-name { color: var(--color-code-fg); }
+.prose .token.tag .token.attr-value { color: var(--color-code-string); }
 
 /* ---------- Diagram ---------- */
 
