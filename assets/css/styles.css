@@ -276,6 +276,7 @@ a:hover { color: var(--color-fg); }
 /* ---------- Content (prose) ---------- */
 
 .prose {
+  overflow-wrap: break-word; /* a long link or name must not widen the page on a phone */
   margin-top: 16px;
   font-size: 18px;
   line-height: 1.7;
